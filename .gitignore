@@ -1,0 +1,18 @@
+# Python and uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secrets and local state: never commit
+.env
+*.env
+.aws/
+*.pem
+*.log

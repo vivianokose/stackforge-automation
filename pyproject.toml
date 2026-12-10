@@ -1,0 +1,51 @@
+[project]
+name = "awstools"
+version = "0.1.0"
+description = "Safe AWS automation for StackForge: inventory, snapshots, S3 audit, CPU, uptime, stale instances."
+readme = "README.md"
+authors = [{ name = "Vivian Chiamaka Okose" }]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.21",
+    "requests>=2.34.2",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+awstools = "awstools.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[cloudwatch,ec2,s3]>=1.44.21",
+    "moto[cloudwatch,ec2,s3]>=5.2.7",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "types-requests>=2.33.0.20261030",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+packages = ["awstools"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=awstools --cov-report=term-missing"
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer declares CLI options this way on purpose.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
