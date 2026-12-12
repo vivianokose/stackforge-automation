@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+export AWS_PAGER=""
 # Module 14 teardown. Written BEFORE launch.sh, run at the end of every session.
 # Removes: the m14 test instance, every awstools snapshot, the m14 test buckets.
 set -euo pipefail
