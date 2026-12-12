@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+export AWS_PAGER=""
 # Module 14 test resources: one t3.micro (volume tagged Backup=true) and two buckets.
 # Run scripts/teardown.sh at the end of the session.
 set -euo pipefail
